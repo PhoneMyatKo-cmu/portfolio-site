@@ -1,0 +1,18 @@
+export const meta = {
+  title: 'Why BM25 + Link Signals Matter',
+  excerpt: 'Short reflection on how term relevance and graph signals complement each other in search ranking.',
+  date: '2026-02-20'
+};
+
+# Why BM25 + Link Signals Matter
+
+Keyword relevance and link structure answer different ranking questions.
+
+- **BM25** captures textual match quality.
+- **Link signals** capture authority and network position.
+
+Combining them often improves result quality because weak pages with repeated terms stop dominating results when authority is considered.
+
+## Practical approach
+
+Start with BM25 baseline, then add a light rerank layer using normalized link score. Measure change on a fixed query set before tuning further.

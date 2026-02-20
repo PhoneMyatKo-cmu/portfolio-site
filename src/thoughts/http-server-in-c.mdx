@@ -1,0 +1,27 @@
+export const meta = {
+  title: 'Building an HTTP Server in C',
+  excerpt: 'Working notes on socket lifecycle, parser edge cases, and simple concurrency model tradeoffs.',
+  date: '2026-02-20'
+};
+
+# Building an HTTP Server in C
+
+A minimal HTTP server in C is a great way to force precision around networking fundamentals.
+
+## Core pipeline
+
+1. Accept connection from a listening socket.
+2. Read request bytes safely.
+3. Parse request line and headers.
+4. Route and build response.
+5. Send bytes, then close or reuse connection.
+
+## Where most bugs appear
+
+- Partial reads: requests may arrive in chunks.
+- Parser assumptions: malformed headers and missing delimiters.
+- Buffer boundaries: off-by-one errors under load.
+
+## Concurrency tradeoff notes
+
+Single-threaded first is easier to debug. Once behavior is correct, move to thread-per-connection or event-driven models with clear ownership and lifecycle boundaries.

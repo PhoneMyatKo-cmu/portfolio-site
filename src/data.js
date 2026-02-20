@@ -54,64 +54,48 @@ export const projects = [
     caseStudy: 'Game architecture focused on predictable update-order and clear state transitions.'
   },
   {
-    title: 'Restaurant Management System',
+    title: 'Image Edge Detection and Cropping Tool',
+    category: 'CV/ML',
+    tags: ['Java', 'JavaFX', 'Image Processing', 'Concurrency'],
+    summary:
+      'Built a desktop tool for batch image cropping with interactive previews and edge-detection-assisted workflows.',
+    impact: [
+      'Added edge-detection features to improve crop boundary confidence during repetitive edits.',
+      'Used JavaFX concurrency to keep the UI responsive while processing multiple images.',
+      'Reduced manual editing friction with a workflow-oriented desktop interface.'
+    ],
+    links: { repo: 'https://github.com', demo: 'https://github.com' },
+    caseStudy:
+      'Problem: repetitive image editing was slow and error-prone. Constraints: desktop performance and usability expectations. Approach: combine edge detection with batch processing and asynchronous JavaFX tasks. Worked: smoother high-volume editing sessions. Did not: advanced model-based segmentation. Next: smarter auto-crop suggestions.'
+  },
+  {
+    title: 'Bookshop Web Application',
     category: 'Web',
-    tags: ['Django', 'SQL', 'Auth'],
-    summary: 'Delivered a full-stack restaurant workflow with role-based access and relational data handling.',
+    tags: ['Express.js', 'Vanilla JS', 'Bootstrap', 'MySQL', 'AWS', 'GitHub Actions'],
+    summary: 'Delivered a full-stack bookstore app with cloud deployment and CI/CD automation.',
     impact: [
-      'Integrated authentication and authorization flows.',
-      'Used raw SQL where ORM abstraction limited query control.'
+      'Implemented product and order workflows with an Express.js backend and MySQL persistence.',
+      'Built a practical frontend with Vanilla JS and Bootstrap for fast interaction cycles.',
+      'Deployed to AWS with GitHub Actions pipeline for repeatable delivery.'
     ],
     links: { repo: 'https://github.com', demo: 'https://github.com' },
-    caseStudy: 'Focused on balancing framework ergonomics with explicit SQL control for performance-critical reads.'
+    caseStudy:
+      'Problem: shipping a complete storefront requires backend, frontend, and deployment coordination. Constraints: student-project timeline and infrastructure setup. Approach: simple service architecture with relational schema and CI/CD deployment pipeline. Worked: reliable deployment flow with quick iteration. Did not: deeper observability setup. Next: add integration tests and monitoring.'
   },
   {
-    title: 'Frontend and Deployment Debugging Notes',
-    category: 'Networking',
-    tags: ['Vue', 'EC2', 'Debugging'],
-    summary: 'Documented deployment issues and resolution flow for cloud-hosted frontend apps.',
+    title: 'Anti-Fake News System',
+    category: 'IR/Search',
+    tags: ['Web Platform', 'Voting System', 'Content Moderation', 'Data-Driven Design'],
+    summary:
+      'Created a social platform concept where users publish news and community voting helps flag authenticity.',
     impact: [
-      'Traced environment and networking misconfigurations systematically.',
-      'Built a repeatable symptom-to-root-cause debugging checklist.'
+      'Designed end-to-end flow for posting, reviewing, and authenticity voting.',
+      'Focused product behavior around misinformation mitigation and transparent feedback loops.',
+      'Established a foundation for trust scoring and future ML-assisted moderation.'
     ],
     links: { repo: 'https://github.com', demo: 'https://github.com' },
-    caseStudy: 'Captured infra debugging heuristics to reduce repeated setup failures.'
-  }
-];
-
-export const caseStudies = [
-  {
-    title: 'Improving subscription detection recall/precision',
-    content:
-      'Problem: recurring-payment emails are inconsistent. Constraints: weak labels and mixed templates. Approach: combine sender trust, keyword features, and thread-level grouping. Worked: better precision than single-rule filters. Did not: bundled billing edge cases. Next: active-learning labels from user corrections.'
-  },
-  {
-    title: 'Diagnosing ID switches in player tracking',
-    content:
-      'Problem: trackers swap IDs during heavy occlusion. Constraints: camera cuts and scale variance. Approach: log failure windows, tune association thresholds, and test appearance embeddings. Worked: lower switch frequency on medium-density clips. Did not: crowded penalty-box sequences. Next: domain-specific re-ID model.'
-  },
-  {
-    title: 'Why BM25 + link analysis can beat naive keyword search',
-    content:
-      'Problem: keyword frequency alone over-ranks noisy pages. Constraints: small web graph and limited evaluation set. Approach: BM25 baseline with PageRank-informed reranking. Worked: stronger top-5 relevance on intent-heavy queries. Did not: sparse-link corpus segments. Next: query expansion and offline relevance judgments.'
-  }
-];
-
-export const notes = [
-  {
-    title: 'Segmentation notes: common pitfalls',
-    href: 'https://github.com',
-    text: 'Mental model notes around segmentation boundaries, address translation assumptions, and common mistakes.'
-  },
-  {
-    title: 'Building an HTTP server in C: parsing, sockets, concurrency',
-    href: 'https://github.com',
-    text: 'Implementation log for socket lifecycle, request parsing edge cases, and concurrency decisions.'
-  },
-  {
-    title: 'Debugging mental model: from symptoms to root cause',
-    href: 'https://github.com',
-    text: 'A practical debugging framework for narrowing uncertainty and validating fixes.'
+    caseStudy:
+      'Problem: fake news spreads quickly across social channels. Constraints: community moderation bias and abuse risk. Approach: user-posted content with structured voting signals and moderation-oriented data model. Worked: clear participation flow and explainable vote outcomes. Did not: automated credibility scoring. Next: hybrid moderation with ML classifiers and source-level trust metrics.'
   }
 ];
 

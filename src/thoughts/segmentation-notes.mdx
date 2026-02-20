@@ -1,0 +1,28 @@
+export const meta = {
+  title: 'Segmentation Notes: Common Pitfalls',
+  excerpt:
+    'Practical notes on address translation assumptions, boundary conditions, and memory-layout misconceptions.',
+  date: '2026-02-20'
+};
+
+# Segmentation Notes: Common Pitfalls
+
+Segmentation is simple at first glance and confusing in practice because you often mix **logical intent** with **physical layout details** too early.
+
+## Pitfall 1: Treating segment limits as optional
+
+A segment limit is part of correctness, not just a defensive check. Any translation path that skips limit validation can introduce silent corruption.
+
+## Pitfall 2: Forgetting growth direction assumptions
+
+Stack-like segments may grow opposite to code/data layouts. The mental model breaks if you assume all segments expand in the same direction.
+
+## Pitfall 3: Mixing paging intuition into segmentation flow
+
+Paging and segmentation solve different concerns. Keep segmentation checks explicit before layering page-level reasoning.
+
+## What to practice
+
+- Write translation examples by hand with base and limit pairs.
+- Test boundary addresses first.
+- Record assumptions before debugging implementation bugs.
