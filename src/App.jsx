@@ -307,7 +307,7 @@ export default function App() {
                   <a className="btn btn-primary" href="#projects">
                     View Projects
                   </a>
-                  <a className="btn" href="resume.pdf" target="_blank" rel="noreferrer">
+                  <a className="btn" href="/resume.pdf" target="_blank" rel="noreferrer">
                     Download Resume
                   </a>
                   <a className="icon-link" href="mailto:phonemyat@example.com" aria-label="Email">
@@ -552,3 +552,4 @@ export default function App() {
     </>
   );
 }
+
