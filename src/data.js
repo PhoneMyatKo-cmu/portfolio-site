@@ -1,102 +1,206 @@
 export const projects = [
   {
-    title: 'Subscription Tracker (Gmail)',
-    category: 'Web',
-    tags: ['Python', 'Node', 'Gmail API', 'NLP', 'Heuristics'],
-    summary: 'Automates subscription detection from inbox data and surfaces renewal/cost visibility in one dashboard.',
-    impact: [
-      'Improved detection accuracy through ensemble scoring across sender reputation, keywords, transaction hints, and thread clustering.',
-      'Reduced manual inbox cleanup by prioritizing high-confidence recurring services.',
-      'Centralized active subscriptions, renewal dates, and estimated monthly costs.'
-    ],
-    links: { repo: 'https://github.com', demo: 'https://github.com' },
-    caseStudy:
-      'Problem: subscription signals are noisy and fragmented in email threads. Constraints: sparse labels and changing sender formats. Approach: layered heuristics + lightweight NLP signals + cluster-level aggregation. Worked: combined features reduced false positives versus keyword-only detection. Did not: edge cases around bundled invoices. Next: feedback loop with user-confirmed labels.'
-  },
-  {
-    title: 'Football Analytics: Player Tracking / Highlights',
-    category: 'CV/ML',
-    tags: ['YOLOv5', 'Tracking', 'Video Segmentation', 'Sports Analytics'],
-    summary: 'Built a CV pipeline for player detection/tracking and event-driven highlight generation.',
-    impact: [
-      'Diagnosed ID switch failure modes under occlusion and camera movement.',
-      'Improved ID stability by tuning association thresholds and motion model settings.',
-      'Integrated event timestamps to produce cleaner highlight boundaries.'
-    ],
-    links: { repo: 'https://github.com', demo: 'https://github.com' },
-    caseStudy:
-      'Problem: player IDs drift during collisions and abrupt cuts. Constraints: broadcast camera variance and real-time tradeoffs. Approach: detector + tracker baseline, failure-mode logging, threshold/Kalman tuning, and appearance embedding experiments. Worked: fewer visible ID swaps in continuous play. Did not: severe crowding moments. Next: stronger re-identification model.'
-  },
-  {
-    title: 'Search / IR Engine (BM25 + PageRank Experiments)',
-    category: 'IR/Search',
-    tags: ['Python', 'Pandas', 'Flask', 'BM25', 'PageRank'],
-    summary: 'Implemented an end-to-end search stack from crawl/index pipeline to ranking API endpoints.',
-    impact: [
-      'Established ranking pipeline: indexing to scoring to reranking experiments.',
-      'Compared BM25-only baseline against link-analysis augmented ranking.',
-      'Exposed query API to support reproducible ranking analysis.'
-    ],
-    links: { repo: 'https://github.com', demo: 'https://github.com' },
-    caseStudy:
-      'Problem: naive keyword matching returned weak relevance. Constraints: small corpus and limited compute. Approach: structured indexing, BM25 scoring, then link-analysis reranking trials. Worked: better top-result precision on curated queries. Did not: sparse-link documents remained hard. Next: query expansion and evaluation harness.'
-  },
-  {
-    title: 'JavaFX Asteroids with Boss Stage',
-    category: 'Systems',
-    tags: ['Java', 'JavaFX', 'Game Loop'],
-    summary: 'Created an arcade-style game with progression pacing and boss-stage mechanics.',
-    impact: [
-      'Implemented collision rules and deterministic update loop.',
-      'Added staged difficulty scaling and boss behavior patterns.'
-    ],
-    links: { repo: 'https://github.com', demo: 'https://github.com' },
-    caseStudy: 'Game architecture focused on predictable update-order and clear state transitions.'
-  },
-  {
-    title: 'Image Edge Detection and Cropping Tool',
-    category: 'CV/ML',
-    tags: ['Java', 'JavaFX', 'Image Processing', 'Concurrency'],
+    title: "Immersio — Japanese Learning via YouTube",
+    category: "AI/ML",
+    year: "2026",
+    tags: ["FastAPI", "SQLAlchemy 2.0", "PostgreSQL", "Pydantic v2", "yt-dlp", "NLP"],
     summary:
-      'Built a desktop tool for batch image cropping with interactive previews and edge-detection-assisted workflows.',
+      "A Japanese-learning web app that turns YouTube videos into study material — fetching captions, splitting them into sentence-level units, and enabling in-context vocabulary lookup with readings, meanings, and JLPT-style difficulty.",
     impact: [
-      'Added edge-detection features to improve crop boundary confidence during repetitive edits.',
-      'Used JavaFX concurrency to keep the UI responsive while processing multiple images.',
-      'Reduced manual editing friction with a workflow-oriented desktop interface.'
+      "Built a caption pipeline with yt-dlp that reconstructs raw YouTube captions (json3) into clean sentence units with start/end/duration timestamps.",
+      "Designed a strictly layered FastAPI backend (routers → services → pure utils) on SQLAlchemy 2.0 and Pydantic v2, backed by PostgreSQL with JSONB vocabulary storage.",
+      "Modeled the learning domain — videos, processed captions, and vocabulary with readings, JSONB meanings, and JLPT-style difficulty levels — for in-context study.",
+      "Delivered a synced caption UI with tap-to-lookup vocabulary popups and text-to-speech via the Web Speech API.",
     ],
-    links: { repo: 'https://github.com', demo: 'https://github.com' },
-    caseStudy:
-      'Problem: repetitive image editing was slow and error-prone. Constraints: desktop performance and usability expectations. Approach: combine edge detection with batch processing and asynchronous JavaFX tasks. Worked: smoother high-volume editing sessions. Did not: advanced model-based segmentation. Next: smarter auto-crop suggestions.'
+    repo: "https://github.com/PhoneMyatKo-cmu/immersio-backend",
+    caseStudy: {
+      problem:
+        "Language learners struggle to study from real native content — raw video captions are messy and lack per-sentence structure or vocabulary support.",
+      constraints:
+        "YouTube captions arrive as noisy json3 fragments, and vocabulary needs readings, meanings, and difficulty tailored to different learner levels.",
+      approach:
+        "A layered FastAPI backend that fetches captions with yt-dlp, reconstructs them into timestamped sentence units, and stores vocabulary (readings + JSONB meanings + JLPT-style levels) for in-context lookup.",
+      worked:
+        "Clean sentence-level units synced to playback made real videos usable as structured study material with tap-to-lookup vocabulary.",
+      limitations:
+        "Vocabulary sourcing and difficulty estimation still need a more authoritative reference than a translation fallback.",
+      next: "Firmer vocabulary sourcing (e.g. JMdict), user accounts with progress tracking, and richer difficulty modeling.",
+    },
   },
   {
-    title: 'Bookshop Web Application',
-    category: 'Web',
-    tags: ['Express.js', 'Vanilla JS', 'Bootstrap', 'MySQL', 'AWS', 'GitHub Actions'],
-    summary: 'Delivered a full-stack bookstore app with cloud deployment and CI/CD automation.',
-    impact: [
-      'Implemented product and order workflows with an Express.js backend and MySQL persistence.',
-      'Built a practical frontend with Vanilla JS and Bootstrap for fast interaction cycles.',
-      'Deployed to AWS with GitHub Actions pipeline for repeatable delivery.'
-    ],
-    links: { repo: 'https://github.com', demo: 'https://github.com' },
-    caseStudy:
-      'Problem: shipping a complete storefront requires backend, frontend, and deployment coordination. Constraints: student-project timeline and infrastructure setup. Approach: simple service architecture with relational schema and CI/CD deployment pipeline. Worked: reliable deployment flow with quick iteration. Did not: deeper observability setup. Next: add integration tests and monitoring.'
-  },
-  {
-    title: 'Anti-Fake News System',
-    category: 'IR/Search',
-    tags: ['Web Platform', 'Voting System', 'Content Moderation', 'Data-Driven Design'],
+    title: "Subscription Tracker (Gmail)",
+    category: "AI/ML",
+    year: "2026",
+    tags: ["Python", "Node", "Gmail API", "NLP", "Heuristics"],
     summary:
-      'Created a social platform concept where users publish news and community voting helps flag authenticity.',
+      "Automates subscription detection from inbox data and surfaces renewal and cost visibility in one dashboard.",
     impact: [
-      'Designed end-to-end flow for posting, reviewing, and authenticity voting.',
-      'Focused product behavior around misinformation mitigation and transparent feedback loops.',
-      'Established a foundation for trust scoring and future ML-assisted moderation.'
+      "Improved detection accuracy through ensemble scoring across sender reputation, keywords, transaction hints, and thread clustering.",
+      "Reduced manual inbox cleanup by prioritizing high-confidence recurring services.",
+      "Centralized active subscriptions, renewal dates, and estimated monthly costs.",
     ],
-    links: { repo: 'https://github.com', demo: 'https://github.com' },
-    caseStudy:
-      'Problem: fake news spreads quickly across social channels. Constraints: community moderation bias and abuse risk. Approach: user-posted content with structured voting signals and moderation-oriented data model. Worked: clear participation flow and explainable vote outcomes. Did not: automated credibility scoring. Next: hybrid moderation with ML classifiers and source-level trust metrics.'
-  }
+    repo: null,
+    caseStudy: {
+      problem:
+        "Subscription signals are noisy and fragmented across email threads, making renewals and recurring costs hard to see.",
+      constraints:
+        "Sparse labels and constantly changing sender formats limited any single-signal approach.",
+      approach:
+        "Layered heuristics combined with lightweight NLP signals and cluster-level aggregation across threads.",
+      worked:
+        "Combining features reduced false positives substantially versus keyword-only detection.",
+      limitations:
+        "Bundled invoices and multi-service receipts remained an edge case.",
+      next: "A feedback loop that learns from user-confirmed labels.",
+    },
+  },
+  {
+    title: "Myanmar Readability Assessment",
+    category: "AI/ML",
+    year: "2026",
+    tags: ["Python", "NLP", "Machine Learning", "Text Classification", "Myanmar Language"],
+    summary:
+      "A web tool that grades the reading difficulty of Myanmar text sentence by sentence, using models trained on school textbooks mapped to Myanmar education levels.",
+    impact: [
+      "Framed readability as grade-level classification using the Myanmar education system (primary, lower secondary, upper secondary) in the absence of an official difficulty standard.",
+      "Trained models on textbook corpora labeled by grade level to predict per-sentence difficulty.",
+      "Built a web interface that accepts Myanmar text and returns a difficulty level for each sentence.",
+    ],
+    repo: "https://github.com/PhoneMyatKo-cmu/myanmar-readability-assessment-app",
+    caseStudy: {
+      problem:
+        "There is no official, standardized way to grade the reading difficulty of Myanmar text.",
+      constraints:
+        "No ready-made labeled difficulty dataset, and Myanmar script segmentation adds NLP overhead.",
+      approach:
+        "Adopt the Myanmar education system's grade bands as difficulty labels, train models on textbook material from each level, then serve per-sentence predictions through a web interface.",
+      worked:
+        "Grade-band labeling gave an interpretable, education-aligned difficulty scale with sentence-level feedback.",
+      limitations:
+        "Coverage is bounded by the textbook corpus and the coarseness of the grade bands.",
+      next: "Broader training data, finer difficulty gradation, and validation against human readability judgments.",
+    },
+  },
+  {
+    title: "Recipe Search & Recommendation Engine",
+    category: "IR/Search",
+    year: "2026",
+    tags: ["FastAPI", "PostgreSQL", "TF-IDF", "SymSpell", "RAG", "Matrix Factorization", "scikit-learn"],
+    summary:
+      "A FastAPI backend for a food app that unifies spell-corrected recipe search, a RAG question-answering endpoint, and a hybrid recommender.",
+    impact: [
+      "Built spell-corrected TF-IDF search over recipes with SymSpell and Porter stemming for robust matching on typo-filled queries.",
+      "Added a RAG endpoint that retrieves relevant recipes and generates grounded, natural-language answers.",
+      "Combined LSA content similarity with matrix-factorization collaborative filtering for hybrid recommendations, plus an evaluation route to measure quality.",
+      "Shipped JWT auth, bookmark and folder management, and a PostgreSQL/SQLAlchemy data layer.",
+    ],
+    repo: null,
+    caseStudy: {
+      problem:
+        "A food app needs search, Q&A, and recommendations that stay useful even with typo-filled queries and sparse user history.",
+      constraints:
+        "Cold-start users with few bookmarks, plus noisy free-text queries.",
+      approach:
+        "Layer classic IR (TF-IDF + SymSpell + stemming) with a RAG answer path, and a hybrid recommender that blends content-based LSA with collaborative matrix factorization.",
+      worked:
+        "Spell correction and stemming recovered relevant results from malformed queries; blending content and collaborative signals softened cold-start gaps.",
+      limitations:
+        "Recommendation quality still depends on enough interaction data for the matrix-factorization component.",
+      next: "Richer offline evaluation, a learned ranker, and stronger retrieval for the RAG path.",
+    },
+  },
+  {
+    title: "Bookshop Web Application",
+    category: "Web",
+    year: "2024",
+    tags: ["Express.js", "Vanilla JS", "Bootstrap", "MySQL", "AWS", "GitHub Actions"],
+    summary:
+      "A full-stack bookstore application with cloud deployment and CI/CD automation.",
+    impact: [
+      "Implemented product and order workflows on an Express.js backend with MySQL persistence.",
+      "Built a practical frontend with Vanilla JS and Bootstrap for fast interaction cycles.",
+      "Deployed to AWS with a GitHub Actions pipeline for repeatable delivery.",
+    ],
+    repo: "https://github.com/PhoneMyatKo-cmu/Bookstore",
+    caseStudy: {
+      problem:
+        "Shipping a complete storefront requires backend, frontend, and deployment to work together.",
+      constraints: "A student-project timeline plus infrastructure setup from scratch.",
+      approach:
+        "A simple service architecture with a relational schema and a CI/CD deployment pipeline.",
+      worked: "A reliable deployment flow that supported quick iteration.",
+      limitations: "Deeper observability was out of scope.",
+      next: "Integration tests and runtime monitoring.",
+    },
+  },
+  {
+    title: "Anti-Fake News System",
+    category: "Web",
+    year: "2025",
+    tags: ["Vue.js", "Voting System", "Content Moderation", "Data-Driven Design"],
+    summary:
+      "A social platform where users publish news and community voting helps flag authenticity.",
+    impact: [
+      "Designed an end-to-end flow for posting, reviewing, and authenticity voting.",
+      "Shaped product behavior around misinformation mitigation and transparent feedback loops.",
+      "Established a foundation for trust scoring and future ML-assisted moderation.",
+    ],
+    repo: "https://github.com/chartchai-class/project-01-the-anti-fake-news-system-fakenono",
+    caseStudy: {
+      problem: "Fake news spreads quickly across social channels.",
+      constraints: "Community-moderation bias and abuse risk.",
+      approach:
+        "User-posted content with structured voting signals and a moderation-oriented data model.",
+      worked: "A clear participation flow with explainable vote outcomes.",
+      limitations: "No automated credibility scoring yet.",
+      next: "Hybrid moderation with ML classifiers and source-level trust metrics.",
+    },
+  },
+  {
+    title: "Image Edge Detection and Cropping Tool",
+    category: "AI/ML",
+    year: "2023",
+    tags: ["Java", "JavaFX", "Image Processing", "Concurrency"],
+    summary:
+      "A desktop tool for batch image cropping with interactive previews and edge-detection-assisted workflows.",
+    impact: [
+      "Added edge-detection features to improve crop-boundary confidence during repetitive edits.",
+      "Used JavaFX concurrency to keep the UI responsive while processing multiple images.",
+      "Reduced manual editing friction with a workflow-oriented desktop interface.",
+    ],
+    repo: "https://github.com/PhoneMyatKo-cmu/ImageEdgeDetectionAndCropping",
+    caseStudy: {
+      problem: "Repetitive image editing was slow and error-prone.",
+      constraints: "Desktop performance and everyday usability expectations.",
+      approach:
+        "Combine edge detection with batch processing and asynchronous JavaFX tasks.",
+      worked: "Smoother high-volume editing sessions.",
+      limitations: "Advanced model-based segmentation was out of scope.",
+      next: "Smarter auto-crop suggestions.",
+    },
+  },
+  {
+    title: "JavaFX Asteroids with Boss Stage",
+    category: "Systems",
+    year: "2023",
+    tags: ["Java", "JavaFX", "Game Loop"],
+    summary:
+      "An arcade-style game with progression pacing and boss-stage mechanics.",
+    impact: [
+      "Implemented collision rules and a deterministic update loop.",
+      "Added staged difficulty scaling and boss behavior patterns.",
+    ],
+    repo: "https://github.com/PhoneMyatKo-cmu/Asteroid-Game",
+    caseStudy: {
+      note: "The game architecture centers on a predictable update order and clear, explicit state transitions between stages.",
+    },
+  },
 ];
 
-export const filters = ['All', 'Systems', 'Networking', 'IR/Search', 'CV/ML', 'Web'];
+export const filters = ["All", "AI/ML", "IR/Search", "Web", "Systems"];
+
+export const contact = {
+  email: "hponemyut@gmail.com",
+  github: "https://github.com/PhoneMyatKo-cmu",
+  linkedin: "https://www.linkedin.com/in/phone-myat-ko-ko-381b9622b",
+};
