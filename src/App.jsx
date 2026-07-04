@@ -248,7 +248,10 @@ export default function App() {
           }
         });
       },
-      { threshold: 0.15 }
+      // threshold 0 + a bottom margin so a section reveals as soon as its top
+      // edge scrolls into view. A larger threshold breaks on narrow screens where
+      // a stacked section can be taller than the viewport and never reach it.
+      { threshold: 0, rootMargin: '0px 0px -12% 0px' }
     );
 
     sections.forEach((section) => revealObserver.observe(section));

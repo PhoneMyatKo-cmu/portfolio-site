@@ -438,7 +438,10 @@ h1 {
 .project-card {
   display: flex;
   flex-direction: column;
-  min-height: 100%;
+  /* Grid stretch (align-items: stretch) already equalizes card heights per row.
+     A percentage height here triggers an iOS Safari growth loop on scroll when
+     the parent has no fixed height, so we deliberately avoid min-height: 100%. */
+  height: auto;
   position: relative;
   transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
 }
@@ -563,7 +566,7 @@ h1 {
 }
 
 .skills-grid .card {
-  height: 100%;
+  height: auto;
   padding: 1.2rem;
 }
 
@@ -791,6 +794,12 @@ h1 {
 
   .menu-toggle {
     display: inline-block;
+    margin-left: auto;
+    order: 2;
+  }
+
+  .theme-toggle {
+    order: 3;
   }
 
   .site-nav {
