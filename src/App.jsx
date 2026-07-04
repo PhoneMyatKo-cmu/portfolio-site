@@ -9,10 +9,6 @@ const NAV_ITEMS = [
   { id: 'contact', label: 'Contact' }
 ];
 
-const PROJECT_VIDEO_PATHS = {
-  'JavaFX Asteroids with Boss Stage': '/videos/Asteroid.mp4'
-};
-
 const PROJECT_USER_MANUALS = {
   'JavaFX Asteroids with Boss Stage': [
     'Use A, W, S, D keys for movement.',
@@ -51,7 +47,7 @@ function slugify(title) {
 const projectsWithLinks = projects.map((project) => ({
   ...project,
   slug: slugify(project.title),
-  video: PROJECT_VIDEO_PATHS[project.title] || null
+  video: project.video || null
 }));
 
 function parseRoute(pathname) {

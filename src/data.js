@@ -1,3 +1,5 @@
+const MEDIA = "https://pub-f400ae203e6546e9bc084059160413e1.r2.dev/videos";
+
 export const projects = [
   {
     title: "Immersio — Japanese Learning via YouTube",
@@ -13,6 +15,7 @@ export const projects = [
       "Delivered a synced caption UI with tap-to-lookup vocabulary popups and text-to-speech via the Web Speech API.",
     ],
     repo: "https://github.com/PhoneMyatKo-cmu/immersio-backend",
+    video: `${MEDIA}/immersio.mp4`,
     caseStudy: {
       problem:
         "Language learners struggle to study from real native content — raw video captions are messy and lack per-sentence structure or vocabulary support.",
@@ -40,6 +43,7 @@ export const projects = [
       "Centralized active subscriptions, renewal dates, and estimated monthly costs.",
     ],
     repo: null,
+    video: `${MEDIA}/subscription-tracker.mp4`,
     caseStudy: {
       problem:
         "Subscription signals are noisy and fragmented across email threads, making renewals and recurring costs hard to see.",
@@ -67,6 +71,7 @@ export const projects = [
       "Built a web interface that accepts Myanmar text and returns a difficulty level for each sentence.",
     ],
     repo: "https://github.com/PhoneMyatKo-cmu/myanmar-readability-assessment-app",
+    video: `${MEDIA}/readability.mp4`,
     caseStudy: {
       problem:
         "There is no official, standardized way to grade the reading difficulty of Myanmar text.",
@@ -95,6 +100,7 @@ export const projects = [
       "Shipped JWT auth, bookmark and folder management, and a PostgreSQL/SQLAlchemy data layer.",
     ],
     repo: null,
+    video: `${MEDIA}/food-recommendation.mp4`,
     caseStudy: {
       problem:
         "A food app needs search, Q&A, and recommendations that stay useful even with typo-filled queries and sparse user history.",
@@ -122,6 +128,7 @@ export const projects = [
       "Deployed to AWS with a GitHub Actions pipeline for repeatable delivery.",
     ],
     repo: "https://github.com/PhoneMyatKo-cmu/Bookstore",
+    video: `${MEDIA}/bookstore.mp4`,
     caseStudy: {
       problem:
         "Shipping a complete storefront requires backend, frontend, and deployment to work together.",
@@ -191,6 +198,7 @@ export const projects = [
       "Added staged difficulty scaling and boss behavior patterns.",
     ],
     repo: "https://github.com/PhoneMyatKo-cmu/Asteroid-Game",
+    video: `${MEDIA}/asteroid.mp4`,
     caseStudy: {
       note: "The game architecture centers on a predictable update order and clear, explicit state transitions between stages.",
     },
