@@ -208,6 +208,12 @@ body {
   max-width: 44ch;
 }
 
+.hero-copy h1 {
+  white-space: nowrap;
+  width: max-content;
+  max-width: none;
+}
+
 .cursor-dot {
   display: inline-block;
   width: 0.5rem;
@@ -443,7 +449,13 @@ h1 {
      the parent has no fixed height, so we deliberately avoid min-height: 100%. */
   height: auto;
   position: relative;
+  cursor: pointer;
   transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.project-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
 .project-card::after {
@@ -503,6 +515,10 @@ h1 {
   margin-top: 0.1rem;
   margin-bottom: 0.5rem;
   font-size: 0.94rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .tag-row {
@@ -545,6 +561,52 @@ h1 {
   flex-wrap: wrap;
   margin-top: auto;
   padding-top: 0.5rem;
+}
+
+.project-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-top: auto;
+  padding-top: 0.9rem;
+  border-top: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+}
+
+.case-link {
+  color: var(--accent);
+  font-size: 0.82rem;
+  letter-spacing: 0.02em;
+}
+
+.case-link-arrow {
+  display: inline-block;
+  transition: transform 0.18s ease;
+}
+
+.project-card:hover .case-link-arrow {
+  transform: translateX(4px);
+}
+
+.project-card-icons {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.icon-link.small {
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 0.45rem;
+}
+
+.icon-link.small .link-icon {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+.tag-more {
+  color: var(--accent);
+  border-style: dashed;
 }
 
 .tiny {
@@ -692,6 +754,10 @@ h1 {
   margin-top: 1.2rem;
 }
 
+.project-detail-grid.single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .project-detail-grid + .card,
 .project-detail-grid .card ul,
 .project-detail-grid .card ol {
@@ -784,6 +850,11 @@ h1 {
 
   .hero-copy {
     max-width: none;
+  }
+
+  .hero-copy h1 {
+    white-space: normal;
+    width: auto;
   }
 }
 

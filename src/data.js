@@ -2,23 +2,31 @@ const MEDIA = "https://pub-f400ae203e6546e9bc084059160413e1.r2.dev/videos";
 
 export const projects = [
   {
-    title: "Immersio — Japanese Learning via YouTube",
+    title: "Immersio: Japanese Learning via YouTube",
     category: "AI/ML",
     year: "2026",
     tags: ["FastAPI", "SQLAlchemy 2.0", "PostgreSQL", "Pydantic v2", "yt-dlp", "NLP"],
     summary:
-      "A Japanese-learning web app that turns YouTube videos into study material — fetching captions, splitting them into sentence-level units, and enabling in-context vocabulary lookup with readings, meanings, and JLPT-style difficulty.",
+      "A Japanese-learning web app that turns YouTube videos into study material: fetching captions, splitting them into sentence-level units, and enabling in-context vocabulary lookup with readings, meanings, and JLPT-style difficulty.",
     impact: [
       "Built a caption pipeline with yt-dlp that reconstructs raw YouTube captions (json3) into clean sentence units with start/end/duration timestamps.",
       "Designed a strictly layered FastAPI backend (routers → services → pure utils) on SQLAlchemy 2.0 and Pydantic v2, backed by PostgreSQL with JSONB vocabulary storage.",
-      "Modeled the learning domain — videos, processed captions, and vocabulary with readings, JSONB meanings, and JLPT-style difficulty levels — for in-context study.",
+      "Modeled the learning domain (videos, processed captions, and vocabulary with readings, JSONB meanings, and JLPT-style difficulty levels) for in-context study.",
       "Delivered a synced caption UI with tap-to-lookup vocabulary popups and text-to-speech via the Web Speech API.",
     ],
     repo: "https://github.com/PhoneMyatKo-cmu/immersio-backend",
+    // Set this to the deployed URL to surface a "Live Demo" button on the card and detail page.
+    demo: null,
     video: `${MEDIA}/immersio.mp4`,
+    architecture: [
+      "Layered FastAPI backend: routers handle HTTP, services hold business logic, and pure utilities stay side-effect-free.",
+      "Caption pipeline reconstructs YouTube json3 captions into timestamped sentence units via yt-dlp.",
+      "PostgreSQL through SQLAlchemy 2.0 models videos, processed captions, and vocabulary, with meanings stored as JSONB.",
+      "Pydantic v2 schemas validate requests and responses at the API boundary.",
+    ],
     caseStudy: {
       problem:
-        "Language learners struggle to study from real native content — raw video captions are messy and lack per-sentence structure or vocabulary support.",
+        "Language learners struggle to study from real native content: raw video captions are messy and lack per-sentence structure or vocabulary support.",
       constraints:
         "YouTube captions arrive as noisy json3 fragments, and vocabulary needs readings, meanings, and difficulty tailored to different learner levels.",
       approach:
@@ -44,6 +52,10 @@ export const projects = [
     ],
     repo: null,
     video: `${MEDIA}/subscription-tracker.mp4`,
+    architecture: [
+      "Gmail API ingestion feeds an ensemble scoring stage over sender reputation, keyword patterns, transaction hints, and thread clustering.",
+      "Scored signals aggregate into a dashboard of active subscriptions, renewal dates, and estimated monthly cost.",
+    ],
     caseStudy: {
       problem:
         "Subscription signals are noisy and fragmented across email threads, making renewals and recurring costs hard to see.",
@@ -72,6 +84,11 @@ export const projects = [
     ],
     repo: "https://github.com/PhoneMyatKo-cmu/myanmar-readability-assessment-app",
     video: `${MEDIA}/readability.mp4`,
+    architecture: [
+      "Text-classification models trained on grade-labeled Myanmar textbook corpora.",
+      "Grade bands from the Myanmar education system form the difficulty label space.",
+      "Web interface segments input into sentences and returns a per-sentence difficulty level.",
+    ],
     caseStudy: {
       problem:
         "There is no official, standardized way to grade the reading difficulty of Myanmar text.",
@@ -100,7 +117,14 @@ export const projects = [
       "Shipped JWT auth, bookmark and folder management, and a PostgreSQL/SQLAlchemy data layer.",
     ],
     repo: null,
+    demo: "https://recipe-recommendation-app-hnw4.vercel.app",
     video: `${MEDIA}/food-recommendation.mp4`,
+    architecture: [
+      "FastAPI backend exposing three paths: spell-corrected search, RAG question-answering, and a hybrid recommender.",
+      "Search combines SymSpell correction and Porter stemming over a TF-IDF index.",
+      "Recommender blends LSA content similarity with matrix-factorization collaborative filtering.",
+      "PostgreSQL/SQLAlchemy data layer with JWT auth and bookmark/folder management.",
+    ],
     caseStudy: {
       problem:
         "A food app needs search, Q&A, and recommendations that stay useful even with typo-filled queries and sparse user history.",
@@ -129,6 +153,11 @@ export const projects = [
     ],
     repo: "https://github.com/PhoneMyatKo-cmu/Bookstore",
     video: `${MEDIA}/bookstore.mp4`,
+    architecture: [
+      "Express.js backend with MySQL persistence driving product and order workflows.",
+      "Vanilla JS and Bootstrap frontend for fast interaction cycles.",
+      "Deployed to AWS through a GitHub Actions CI/CD pipeline.",
+    ],
     caseStudy: {
       problem:
         "Shipping a complete storefront requires backend, frontend, and deployment to work together.",
@@ -153,6 +182,10 @@ export const projects = [
       "Established a foundation for trust scoring and future ML-assisted moderation.",
     ],
     repo: "https://github.com/chartchai-class/project-01-the-anti-fake-news-system-fakenono",
+    architecture: [
+      "Vue.js single-page frontend over a data-driven content and voting model.",
+      "Posting, review, and authenticity-voting flows produce explainable vote outcomes.",
+    ],
     caseStudy: {
       problem: "Fake news spreads quickly across social channels.",
       constraints: "Community-moderation bias and abuse risk.",
@@ -165,7 +198,7 @@ export const projects = [
   },
   {
     title: "Image Edge Detection and Cropping Tool",
-    category: "AI/ML",
+    category: "Desktop",
     year: "2023",
     tags: ["Java", "JavaFX", "Image Processing", "Concurrency"],
     summary:
@@ -176,6 +209,11 @@ export const projects = [
       "Reduced manual editing friction with a workflow-oriented desktop interface.",
     ],
     repo: "https://github.com/PhoneMyatKo-cmu/ImageEdgeDetectionAndCropping",
+    architecture: [
+      "JavaFX desktop application for batch image cropping with interactive previews.",
+      "Edge detection assists crop-boundary selection during repetitive edits.",
+      "JavaFX concurrency keeps the UI responsive while processing multiple images.",
+    ],
     caseStudy: {
       problem: "Repetitive image editing was slow and error-prone.",
       constraints: "Desktop performance and everyday usability expectations.",
@@ -188,7 +226,7 @@ export const projects = [
   },
   {
     title: "JavaFX Asteroids with Boss Stage",
-    category: "Systems",
+    category: "Desktop",
     year: "2023",
     tags: ["Java", "JavaFX", "Game Loop"],
     summary:
@@ -199,13 +237,26 @@ export const projects = [
     ],
     repo: "https://github.com/PhoneMyatKo-cmu/Asteroid-Game",
     video: `${MEDIA}/asteroid.mp4`,
+    architecture: [
+      "Built with JavaFX as a desktop application, packaged as a runnable JAR.",
+      "Centers on a predictable update order with explicit state transitions between stages.",
+    ],
+    userManual: [
+      "Use A, W, S, D keys for movement.",
+      "Use left and right arrow keys for rotation.",
+      "Press Space to shoot.",
+      "Press B to use bombs.",
+      "You start with 3 lives and 3 bombs.",
+      "You lose a life when colliding with an enemy or enemy bullet.",
+      "You win by defeating the final boss.",
+    ],
     caseStudy: {
       note: "The game architecture centers on a predictable update order and clear, explicit state transitions between stages.",
     },
   },
 ];
 
-export const filters = ["All", "AI/ML", "IR/Search", "Web", "Systems"];
+export const filters = ["All", "AI/ML", "IR/Search", "Web", "Desktop"];
 
 export const contact = {
   email: "hponemyut@gmail.com",

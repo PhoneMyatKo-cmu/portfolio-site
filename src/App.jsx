@@ -9,25 +9,6 @@ const NAV_ITEMS = [
   { id: 'contact', label: 'Contact' }
 ];
 
-const PROJECT_USER_MANUALS = {
-  'JavaFX Asteroids with Boss Stage': [
-    'Use A, W, S, D keys for movement.',
-    'Use left and right arrow keys for rotation.',
-    'Press Space to shoot.',
-    'Press B to use bombs.',
-    'You start with 3 lives and 3 bombs.',
-    'You lose a life when colliding with an enemy or enemy bullet.',
-    'You win by defeating the final boss.'
-  ]
-};
-
-const PROJECT_ARCHITECTURES = {
-  'JavaFX Asteroids with Boss Stage': [
-    'Built with JavaFX as a desktop application.',
-    'Packaged and distributed as a runnable JAR file.'
-  ]
-};
-
 const CASE_STUDY_FIELDS = [
   { key: 'problem', label: 'Problem' },
   { key: 'constraints', label: 'Constraints' },
@@ -59,6 +40,14 @@ function parseRoute(pathname) {
   return { name: 'home', slug: null };
 }
 
+function ExternalIcon() {
+  return (
+    <svg className="link-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M14 4h6v6M20 4l-8.5 8.5M18 13.5V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 function GitHubIcon() {
   return (
     <svg className="link-icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -67,9 +56,26 @@ function GitHubIcon() {
   );
 }
 
+const CARD_TAG_LIMIT = 4;
+
 function ProjectCard({ project, onViewDetails }) {
+  const shownTags = project.tags.slice(0, CARD_TAG_LIMIT);
+  const hiddenCount = project.tags.length - shownTags.length;
+
   return (
-    <article className="card project-card">
+    <article
+      className="card project-card"
+      onClick={() => onViewDetails(project.slug)}
+      onKeyDown={(event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          onViewDetails(project.slug);
+        }
+      }}
+      tabIndex={0}
+      role="link"
+      aria-label={`${project.title} — view case study`}
+    >
       <div className="project-card-top">
         <span className="project-badge mono">{project.category}</span>
         {project.year && <span className="project-year mono">{project.year}</span>}
@@ -77,29 +83,43 @@ function ProjectCard({ project, onViewDetails }) {
       <h3 className="project-title">{project.title}</h3>
       <p className="project-summary">{project.summary}</p>
       <div className="tag-row">
-        {project.tags.map((tag) => (
+        {shownTags.map((tag) => (
           <span className="tag" key={`${project.title}-${tag}`}>
             {tag}
           </span>
         ))}
+        {hiddenCount > 0 && <span className="tag tag-more">+{hiddenCount}</span>}
       </div>
-      <ul className="impact-list">
-        {project.impact.map((line, idx) => (
-          <li key={`${project.title}-impact-${idx}`}>{line}</li>
-        ))}
-      </ul>
-      <div className="button-row">
-        <button className="btn btn-primary tiny" type="button" onClick={() => onViewDetails(project.slug)}>
-          View details
-        </button>
-        {project.repo && (
-          <a className="btn tiny" target="_blank" rel="noreferrer" href={project.repo}>
-            <span className="link-with-icon">
+      <div className="project-card-footer">
+        <span className="case-link mono" aria-hidden="true">
+          Case study <span className="case-link-arrow">→</span>
+        </span>
+        <div className="project-card-icons">
+          {project.demo && (
+            <a
+              className="icon-link small"
+              target="_blank"
+              rel="noreferrer"
+              href={project.demo}
+              aria-label={`${project.title} live demo`}
+              onClick={(event) => event.stopPropagation()}
+            >
+              <ExternalIcon />
+            </a>
+          )}
+          {project.repo && (
+            <a
+              className="icon-link small"
+              target="_blank"
+              rel="noreferrer"
+              href={project.repo}
+              aria-label={`${project.title} source code`}
+              onClick={(event) => event.stopPropagation()}
+            >
               <GitHubIcon />
-              Code
-            </span>
-          </a>
-        )}
+            </a>
+          )}
+        </div>
       </div>
     </article>
   );
@@ -355,7 +375,7 @@ export default function App() {
                 <p className="subtitle">Backend Engineering &amp; Applied AI</p>
                 <p className="hero-lede">
                   I design APIs, structure data pipelines, and integrate machine learning models into
-                  practical systems &mdash; with a bias toward measurement, correctness, and shipping small
+                  practical systems, with a bias toward measurement, correctness, and shipping small
                   but complete deliverables.
                 </p>
                 <div className="cta-row">
@@ -414,7 +434,7 @@ export default function App() {
           <section id="projects" className="section section-observe">
             <div className="container">
               <div className="section-heading">
-                <p className="eyebrow mono">01 &mdash; Selected Work</p>
+                <p className="eyebrow mono">01 · Selected Work</p>
                 <h2>Featured Projects</h2>
                 <p>
                   Projects chosen to show end-to-end engineering: problem framing, implementation, and honest
@@ -445,7 +465,7 @@ export default function App() {
           <section id="skills" className="section section-observe">
             <div className="container">
               <div className="section-heading">
-                <p className="eyebrow mono">02 &mdash; Focus Areas</p>
+                <p className="eyebrow mono">02 · Focus Areas</p>
                 <h2>Skills</h2>
               </div>
               <div className="skills-grid">
@@ -456,7 +476,6 @@ export default function App() {
                     <li>JavaScript</li>
                     <li>Java</li>
                     <li>SQL</li>
-                    <li>NoSQL</li>
                   </ul>
                 </article>
                 <article className="card">
@@ -487,6 +506,7 @@ export default function App() {
                     <li>Docker</li>
                     <li>Ubuntu / Linux</li>
                     <li>AWS</li>
+                    <li>Firebase</li>
                     <li>MongoDB</li>
                   </ul>
                 </article>
@@ -497,13 +517,19 @@ export default function App() {
           <section id="about" className="section section-observe">
             <div className="container narrow">
               <div className="section-heading">
-                <p className="eyebrow mono">03 &mdash; Profile</p>
+                <p className="eyebrow mono">03 · Profile</p>
                 <h2>About</h2>
               </div>
               <p>
-                I am focused on backend engineering and applied AI, with particular interest in NLP,
-                information retrieval, and intelligent automation. I like problems where the hard part is
-                measuring whether a system actually works &mdash; not just whether it runs.
+                I am a software engineering student focused on backend engineering and applied AI:
+                designing APIs, structuring data pipelines, and integrating machine learning into systems
+                that hold up in practice. My work centers on NLP, information retrieval, and intelligent
+                automation.
+              </p>
+              <p>
+                I am drawn to the part many projects skip: rigorously measuring whether a system actually
+                works, not just whether it runs. I aim to ship deliverables that are small in scope but
+                complete in execution, with clear tradeoffs and honest failure analysis.
               </p>
               <ul className="values">
                 <li>correctness &gt; cleverness</li>
@@ -516,7 +542,7 @@ export default function App() {
           <section id="contact" className="section section-observe">
             <div className="container narrow">
               <div className="section-heading">
-                <p className="eyebrow mono">04 &mdash; Get In Touch</p>
+                <p className="eyebrow mono">04 · Get In Touch</p>
                 <h2>Contact</h2>
                 <p>Open to internships and collaboration in backend engineering and applied AI.</p>
               </div>
@@ -574,14 +600,29 @@ export default function App() {
                         </span>
                       ))}
                     </div>
-                    {currentProject.repo && (
+                    {(currentProject.demo || currentProject.repo) && (
                       <div className="cta-row">
-                        <a className="btn btn-primary" href={currentProject.repo} target="_blank" rel="noreferrer">
-                          <span className="link-with-icon">
-                            <GitHubIcon />
-                            View Source
-                          </span>
-                        </a>
+                        {currentProject.demo && (
+                          <a className="btn btn-primary" href={currentProject.demo} target="_blank" rel="noreferrer">
+                            <span className="link-with-icon">
+                              <ExternalIcon />
+                              Live Demo
+                            </span>
+                          </a>
+                        )}
+                        {currentProject.repo && (
+                          <a
+                            className={`btn ${currentProject.demo ? '' : 'btn-primary'}`}
+                            href={currentProject.repo}
+                            target="_blank"
+                            rel="noreferrer"
+                          >
+                            <span className="link-with-icon">
+                              <GitHubIcon />
+                              View Source
+                            </span>
+                          </a>
+                        )}
                       </div>
                     )}
                   </div>
@@ -611,45 +652,27 @@ export default function App() {
                     </ul>
                   </article>
 
-                  <div className="project-detail-grid">
-                    <article className="card">
-                      <h3>{PROJECT_USER_MANUALS[currentProject.title] ? 'User Manual' : 'Getting Started'}</h3>
-                      {PROJECT_USER_MANUALS[currentProject.title] ? (
+                  <div className={`project-detail-grid ${currentProject.userManual ? '' : 'single'}`}>
+                    {currentProject.architecture && (
+                      <article className="card">
+                        <h3>System Architecture</h3>
                         <ul>
-                          {PROJECT_USER_MANUALS[currentProject.title].map((step) => (
-                            <li key={step}>{step}</li>
-                          ))}
-                        </ul>
-                      ) : (
-                        <ol>
-                          <li>Open the project repository and follow the setup instructions.</li>
-                          <li>Configure the required environment variables and dependencies.</li>
-                          <li>Run the app or service and verify the core workflow with sample input.</li>
-                        </ol>
-                      )}
-                    </article>
-                    <article className="card">
-                      <h3>System Architecture</h3>
-                      {PROJECT_ARCHITECTURES[currentProject.title] ? (
-                        <ul>
-                          {PROJECT_ARCHITECTURES[currentProject.title].map((item) => (
+                          {currentProject.architecture.map((item) => (
                             <li key={item}>{item}</li>
                           ))}
                         </ul>
-                      ) : (
-                        <>
-                          <p>
-                            A modular structure with clear separation between interface, business logic, and
-                            data or model layers.
-                          </p>
-                          <ul>
-                            <li>Input layer: receives requests or source data.</li>
-                            <li>Processing layer: applies core logic, rules, or ML components.</li>
-                            <li>Output layer: returns results through API responses or UI views.</li>
-                          </ul>
-                        </>
-                      )}
-                    </article>
+                      </article>
+                    )}
+                    {currentProject.userManual && (
+                      <article className="card">
+                        <h3>User Manual</h3>
+                        <ul>
+                          {currentProject.userManual.map((step) => (
+                            <li key={step}>{step}</li>
+                          ))}
+                        </ul>
+                      </article>
+                    )}
                   </div>
                 </>
               ) : (
