@@ -40,6 +40,8 @@ export const projects = [
   },
   {
     title: "Subscription Tracker (Gmail)",
+    // Work in progress — flip to false (or remove) to show it again once finished.
+    hidden: true,
     category: "AI/ML",
     year: "2026",
     tags: ["Python", "Node", "Gmail API", "NLP", "Heuristics"],

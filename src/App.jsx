@@ -25,11 +25,13 @@ function slugify(title) {
     .replace(/(^-|-$)/g, '');
 }
 
-const projectsWithLinks = projects.map((project) => ({
-  ...project,
-  slug: slugify(project.title),
-  video: project.video || null
-}));
+const projectsWithLinks = projects
+  .filter((project) => !project.hidden)
+  .map((project) => ({
+    ...project,
+    slug: slugify(project.title),
+    video: project.video || null
+  }));
 
 function parseRoute(pathname) {
   if (pathname.startsWith('/projects/')) {
