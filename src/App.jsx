@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import { contact, filters, projects } from './data';
 
 const NAV_ITEMS = [
@@ -694,6 +695,7 @@ export default function App() {
           <span className="footer-meta">© {new Date().getFullYear()} Phone Myat Ko Ko</span>
         </div>
       </footer>
+      <Analytics />
     </>
   );
 }
