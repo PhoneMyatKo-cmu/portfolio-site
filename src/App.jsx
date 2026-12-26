@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/react';
 import { useEffect, useMemo, useState } from 'react';
 import { contact, experiences, filters, projects } from './data';
 
@@ -789,6 +790,7 @@ export default function App() {
           <span className="footer-meta">© {new Date().getFullYear()} Phone Myat Ko Ko</span>
         </div>
       </footer>
+      <Analytics />
     </>
   );
 }
