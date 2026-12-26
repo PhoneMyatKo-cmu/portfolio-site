@@ -5,44 +5,135 @@ export const projects = [
     title: "Immersio: Japanese Learning via YouTube",
     category: "AI/ML",
     year: "2026",
+    metric: "Whisper CER + librosa pitch scoring · ~15s → <1s on EC2 GPU",
     tags: [
       "FastAPI",
-      "SQLAlchemy 2.0",
       "PostgreSQL",
-      "Pydantic v2",
-      "yt-dlp",
-      "NLP",
+      "AWS EC2",
+      "GitHub Actions",
+      "React",
+      "Whisper",
+      "librosa",
+      "Gemini",
+      "MeCab",
     ],
     summary:
-      "A Japanese-learning web app that turns YouTube videos into study material: fetching captions, splitting them into sentence-level units, and enabling in-context vocabulary lookup with readings, meanings, and JLPT-style difficulty.",
+      "An AI-powered Japanese learning platform turning YouTube videos into sentence-level study material with MeCab NLP, Whisper CER & librosa pitch-accent scoring, vocabulary-level recommendations, and Gemini explanations.",
     impact: [
-      "Built a caption pipeline with yt-dlp that reconstructs raw YouTube captions (json3) into clean sentence units with start/end/duration timestamps.",
-      "Designed a strictly layered FastAPI backend (routers → services → pure utils) on SQLAlchemy 2.0 and Pydantic v2, backed by PostgreSQL with JSONB vocabulary storage.",
-      "Modeled the learning domain (videos, processed captions, and vocabulary with readings, JSONB meanings, and JLPT-style difficulty levels) for in-context study.",
-      "Delivered a synced caption UI with tap-to-lookup vocabulary popups and text-to-speech via the Web Speech API.",
+      "Built sentence-by-sentence pronunciation scoring combining Whisper medium (Character Error Rate against reference YouTube transcripts) with sentence-level pitch-accent comparison using librosa.",
+      "Deployed Whisper medium on an AWS EC2 GPU instance, cutting inference latency from ~15 s locally to under 1 s per 20 s audio clip (~15× speedup) for interactive speaking feedback.",
+      "Built a MeCab NLP pipeline to tokenize Japanese transcripts into sentence-level study units with readings, meanings, and JLPT difficulty levels.",
+      "Designed a recommendation engine ranking videos to each learner's vocabulary level, integrated Gemini (LLM) for contextual explanations, and automated tests and deploys via GitHub Actions CI/CD.",
     ],
     repo: "https://github.com/PhoneMyatKo-cmu/immersio-backend",
+    frontendRepo: "https://github.com/PhoneMyatKo-cmu/immersio-frontend",
     // Set this to the deployed URL to surface a "Live Demo" button on the card and detail page.
     demo: null,
     video: `${MEDIA}/immersio_manual.mp4`,
     architecture: [
-      "Layered FastAPI backend: routers handle HTTP, services hold business logic, and pure utilities stay side-effect-free.",
-      "Caption pipeline reconstructs YouTube json3 captions into timestamped sentence units via yt-dlp.",
-      "PostgreSQL through SQLAlchemy 2.0 models videos, processed captions, and vocabulary, with meanings stored as JSONB.",
-      "Pydantic v2 schemas validate requests and responses at the API boundary.",
+      "Caption & NLP pipeline: fetches YouTube transcripts via yt-dlp, reconstructs timestamped sentence units, and runs MeCab tokenization for readings, JSONB meanings, and JLPT levels stored in PostgreSQL (SQLAlchemy 2.0).",
+      "Pronunciation scoring pipeline: transcribes learner audio with Whisper medium on an AWS EC2 GPU (<1 s per 20 s clip) to compute sentence-level CER against the YouTube transcript, paired with sentence-level pitch-accent comparison via librosa.",
+      "Layered FastAPI backend (routers → services → pure utils) with Pydantic v2 boundary validation, serving a React frontend with synced captions, audio recording, and tap-to-lookup popups.",
+      "Personalization & AI layer: ranks content against learner vocabulary level and calls Gemini for generated explanations, shipped via GitHub Actions CI/CD.",
     ],
     caseStudy: {
       problem:
-        "Language learners struggle to study from real native content: raw video captions are messy and lack per-sentence structure or vocabulary support.",
+        "Language learners struggle to practice listening and speaking from native YouTube content: raw captions lack sentence structure, vocabulary lookup, difficulty matching, and pronunciation feedback.",
       constraints:
-        "YouTube captions arrive as noisy json3 fragments, and vocabulary needs readings, meanings, and difficulty tailored to different learner levels.",
+        "Sentence-by-sentence pronunciation scoring needs fast ASR turnaround — local Whisper medium took ~15 s per 20 s clip, too slow for interactive practice — and Japanese lacks whitespace word boundaries.",
       approach:
-        "A layered FastAPI backend that fetches captions with yt-dlp, reconstructs them into timestamped sentence units, and stores vocabulary (readings + JSONB meanings + JLPT-style levels) for in-context lookup.",
+        "Deployed Whisper medium on an AWS EC2 GPU (<1 s per 20 s clip) to transcribe user speech and compute Character Error Rate (CER) alongside sentence-level librosa pitch-accent comparison against reference YouTube sentences, backed by MeCab, layered FastAPI + PostgreSQL, vocabulary-level ranking, and Gemini explanations.",
       worked:
-        "Clean sentence-level units synced to playback made real videos usable as structured study material with tap-to-lookup vocabulary.",
+        "GPU inference made sentence-level CER and librosa pitch-accent feedback practical at interactive speeds, MeCab produced clean vocabulary units, and GitHub Actions CI/CD kept deployments repeatable.",
       limitations:
-        "Vocabulary sourcing and difficulty estimation still need a more authoritative reference than a translation fallback.",
-      next: "Firmer vocabulary sourcing (e.g. JMdict), user accounts with progress tracking, and richer difficulty modeling.",
+        "Pitch-accent comparison currently operates at the sentence level rather than aligning individual morae, and dedicated GPU hosting carries idle cloud cost when not scaled on demand.",
+      next: "Approach mora-level pitch-accent scoring for more accurate pronunciation feedback.",
+    },
+  },
+  {
+    title: "Recipe Search & Recommendation Engine",
+    category: "IR/Search",
+    year: "2026",
+    metric: "500k recipes · TF-IDF + Gemini RAG + Hybrid Rec",
+    tags: [
+      "FastAPI",
+      "RAG",
+      "PostgreSQL",
+      "scikit-learn",
+      "Gemini",
+      "TF-IDF",
+      "Matrix Factorization",
+      "SymSpell",
+    ],
+    summary:
+      "An end-to-end information retrieval and recommendation backend over 500k recipes, unifying spell-corrected TF-IDF search, Gemini-powered RAG Q&A, and a hybrid recommender.",
+    impact: [
+      "Indexed a 500k-recipe dataset with spell-corrected TF-IDF search (SymSpell + Porter stemming) to recover relevant matches from typo-filled free-text queries.",
+      "Built a Gemini-powered RAG endpoint that retrieves relevant recipes from the catalog and generates grounded natural-language answers.",
+      "Implemented a hybrid recommendation engine blending LSA content similarity with matrix-factorization collaborative filtering, alongside an evaluation route to measure recommendation quality.",
+      "Shipped JWT authentication, bookmark and folder management, and a PostgreSQL/SQLAlchemy data layer backing a live deployed app.",
+    ],
+    repo: "https://github.com/PhoneMyatKo-cmu/recipe-recommendation-api",
+    demo: "https://recipe-recommendation-app-hnw4.vercel.app",
+    video: `${MEDIA}/food-recommendation.mp4`,
+    architecture: [
+      "Unified FastAPI backend serving three retrieval paths over a 500k-recipe catalog: keyword search, RAG Q&A, and hybrid recommendations.",
+      "Search pipeline: query normalization → SymSpell correction → Porter stemming → TF-IDF ranking.",
+      "RAG pipeline: retrieves top candidate recipes as grounding context and prompts Gemini to synthesize natural-language answers.",
+      "Hybrid recommender & persistence: blends LSA content similarity with matrix-factorization collaborative filtering over user interactions stored in PostgreSQL (SQLAlchemy + JWT auth).",
+    ],
+    caseStudy: {
+      problem:
+        "Searching a 500k-recipe catalog requires typo-tolerant search, grounded Q&A, and recommendations that stay useful even with sparse user history.",
+      constraints:
+        "Cold-start users with few bookmarks, noisy free-text queries, and hallucination risk when generating answers with an LLM.",
+      approach:
+        "Unified classic IR (TF-IDF + SymSpell + stemming), a retrieval-grounded Gemini RAG path, and a hybrid recommender blending content-based LSA with collaborative matrix factorization.",
+      worked:
+        "Spell correction and stemming recovered relevant results from malformed queries, recipe retrieval kept Gemini answers grounded, and LSA softened cold-start gaps.",
+      limitations:
+        "Collaborative filtering quality still depends on accumulating enough user interaction data for matrix factorization.",
+      next: "Expanded offline IR/ranking benchmarks (Precision@K, NDCG), a learned reranker, and hybrid vector retrieval for the RAG path.",
+    },
+  },
+  {
+    title: "Myanmar Readability Assessment",
+    category: "AI/ML",
+    year: "2026",
+    metric: "75.6% accuracy · Sentence-level Myanmar NLP",
+    tags: [
+      "Python",
+      "scikit-learn",
+      "NLP",
+      "Low-Resource NLP",
+      "Text Classification",
+    ],
+    summary:
+      "An ML web tool that grades the reading difficulty of Myanmar text sentence by sentence, trained on labeled school textbooks mapped to Myanmar education levels.",
+    impact: [
+      "Framed readability as grade-level classification using the Myanmar education system (primary, lower secondary, upper secondary) in the absence of an official difficulty standard.",
+      "Trained and evaluated scikit-learn models on a labeled corpus of school textbooks, achieving 75.6% accuracy on a low-resource language with limited existing NLP tooling.",
+      "Built a web interface that accepts Myanmar text and returns a predicted difficulty level for each sentence.",
+    ],
+    repo: "https://github.com/PhoneMyatKo-cmu/myanmar-readability-assessment-app",
+    video: `${MEDIA}/readability.mp4`,
+    architecture: [
+      "Text-classification models trained on grade-labeled Myanmar textbook corpora.",
+      "Grade bands from the Myanmar education system form the difficulty label space.",
+      "Web interface segments input into sentences and returns a per-sentence difficulty level.",
+    ],
+    caseStudy: {
+      problem:
+        "There is no official, standardized way to grade the reading difficulty of Myanmar text.",
+      constraints:
+        "No ready-made labeled difficulty dataset, and Myanmar script segmentation adds NLP overhead.",
+      approach:
+        "Adopt the Myanmar education system's grade bands as difficulty labels, train models on textbook material from each level, then serve per-sentence predictions through a web interface.",
+      worked:
+        "Grade-band labeling gave an interpretable, education-aligned difficulty scale with sentence-level feedback at 75.6% accuracy.",
+      limitations:
+        "Coverage is bounded by the textbook corpus and the coarseness of the grade bands.",
+      next: "Broader training data, finer difficulty gradation, and validation against human readability judgments.",
     },
   },
   {
@@ -77,89 +168,6 @@ export const projects = [
       limitations:
         "Bundled invoices and multi-service receipts remained an edge case.",
       next: "A feedback loop that learns from user-confirmed labels.",
-    },
-  },
-  {
-    title: "Myanmar Readability Assessment",
-    category: "AI/ML",
-    year: "2026",
-    tags: [
-      "Python",
-      "NLP",
-      "Machine Learning",
-      "Text Classification",
-      "Myanmar Language",
-    ],
-    summary:
-      "A web tool that grades the reading difficulty of Myanmar text sentence by sentence, using models trained on school textbooks mapped to Myanmar education levels.",
-    impact: [
-      "Framed readability as grade-level classification using the Myanmar education system (primary, lower secondary, upper secondary) in the absence of an official difficulty standard.",
-      "Trained models on textbook corpora labeled by grade level to predict per-sentence difficulty.",
-      "Built a web interface that accepts Myanmar text and returns a difficulty level for each sentence.",
-    ],
-    repo: "https://github.com/PhoneMyatKo-cmu/myanmar-readability-assessment-app",
-    video: `${MEDIA}/readability.mp4`,
-    architecture: [
-      "Text-classification models trained on grade-labeled Myanmar textbook corpora.",
-      "Grade bands from the Myanmar education system form the difficulty label space.",
-      "Web interface segments input into sentences and returns a per-sentence difficulty level.",
-    ],
-    caseStudy: {
-      problem:
-        "There is no official, standardized way to grade the reading difficulty of Myanmar text.",
-      constraints:
-        "No ready-made labeled difficulty dataset, and Myanmar script segmentation adds NLP overhead.",
-      approach:
-        "Adopt the Myanmar education system's grade bands as difficulty labels, train models on textbook material from each level, then serve per-sentence predictions through a web interface.",
-      worked:
-        "Grade-band labeling gave an interpretable, education-aligned difficulty scale with sentence-level feedback.",
-      limitations:
-        "Coverage is bounded by the textbook corpus and the coarseness of the grade bands.",
-      next: "Broader training data, finer difficulty gradation, and validation against human readability judgments.",
-    },
-  },
-  {
-    title: "Recipe Search & Recommendation Engine",
-    category: "IR/Search",
-    year: "2026",
-    tags: [
-      "FastAPI",
-      "PostgreSQL",
-      "TF-IDF",
-      "SymSpell",
-      "RAG",
-      "Matrix Factorization",
-      "scikit-learn",
-    ],
-    summary:
-      "A FastAPI backend for a food app that unifies spell-corrected recipe search, a RAG question-answering endpoint, and a hybrid recommender.",
-    impact: [
-      "Built spell-corrected TF-IDF search over recipes with SymSpell and Porter stemming for robust matching on typo-filled queries.",
-      "Added a RAG endpoint that retrieves relevant recipes and generates grounded, natural-language answers.",
-      "Combined LSA content similarity with matrix-factorization collaborative filtering for hybrid recommendations, plus an evaluation route to measure quality.",
-      "Shipped JWT auth, bookmark and folder management, and a PostgreSQL/SQLAlchemy data layer.",
-    ],
-    repo: null,
-    demo: "https://recipe-recommendation-app-hnw4.vercel.app",
-    video: `${MEDIA}/food-recommendation.mp4`,
-    architecture: [
-      "FastAPI backend exposing three paths: spell-corrected search, RAG question-answering, and a hybrid recommender.",
-      "Search combines SymSpell correction and Porter stemming over a TF-IDF index.",
-      "Recommender blends LSA content similarity with matrix-factorization collaborative filtering.",
-      "PostgreSQL/SQLAlchemy data layer with JWT auth and bookmark/folder management.",
-    ],
-    caseStudy: {
-      problem:
-        "A food app needs search, Q&A, and recommendations that stay useful even with typo-filled queries and sparse user history.",
-      constraints:
-        "Cold-start users with few bookmarks, plus noisy free-text queries.",
-      approach:
-        "Layer classic IR (TF-IDF + SymSpell + stemming) with a RAG answer path, and a hybrid recommender that blends content-based LSA with collaborative matrix factorization.",
-      worked:
-        "Spell correction and stemming recovered relevant results from malformed queries; blending content and collaborative signals softened cold-start gaps.",
-      limitations:
-        "Recommendation quality still depends on enough interaction data for the matrix-factorization component.",
-      next: "Richer offline evaluation, a learned ranker, and stronger retrieval for the RAG path.",
     },
   },
   {
@@ -262,6 +270,7 @@ export const projects = [
   },
   {
     title: "JavaFX Asteroids with Boss Stage",
+    hidden: true,
     category: "Desktop",
     year: "2023",
     tags: ["Java", "JavaFX", "Game Loop"],

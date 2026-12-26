@@ -131,6 +131,7 @@ function ProjectCard({ project, onViewDetails }) {
       </div>
       <h3 className="project-title">{project.title}</h3>
       <p className="project-summary">{project.summary}</p>
+      {project.metric && <p className="project-metric mono">{project.metric}</p>}
       <div className="tag-row">
         {shownTags.map((tag) => (
           <span className="tag" key={`${project.title}-${tag}`}>
@@ -418,14 +419,14 @@ export default function App() {
             <div className="container hero-grid">
               <div className="hero-copy">
                 <p className="eyebrow mono">
-                  <span className="cursor-dot"></span>Software Engineering Student
+                  <span className="cursor-dot"></span>Final-Year SE Student · Open for Roles Mar 2027
                 </p>
                 <h1>Phone Myat Ko Ko</h1>
                 <p className="subtitle">Backend Engineering &amp; Applied AI</p>
                 <p className="hero-lede">
-                  I design APIs, structure data pipelines, and integrate machine learning models into
-                  practical systems, with a bias toward measurement, correctness, and shipping small
-                  but complete deliverables.
+                  Final-year Software Engineering student and Backend Developer Intern at XENOptics.
+                  I build Python/FastAPI services, search and recommendation engines, and applied
+                  NLP/speech systems engineered for real latency and reliability constraints.
                 </p>
                 <div className="cta-row">
                   <a className="btn btn-primary" href="#projects">
@@ -460,7 +461,7 @@ export default function App() {
                   <span className="terminal-dot"></span>
                   <span className="terminal-dot"></span>
                   <span className="terminal-dot"></span>
-                  <span className="terminal-title mono">status --student</span>
+                  <span className="terminal-title mono">status --current</span>
                 </div>
                 <ul className="terminal-body">
                   <li>
@@ -468,16 +469,16 @@ export default function App() {
                     <strong>Backend Developer Intern @ XENOptics</strong>
                   </li>
                   <li>
-                    <span>Location</span>
-                    <strong>Chiang Mai, Thailand</strong>
+                    <span>Availability</span>
+                    <strong>Internships &amp; Entry-Level (Mar 2027)</strong>
                   </li>
                   <li>
-                    <span>Current focus</span>
-                    <strong>Backend Systems, NLP, RAG, Information Retrieval</strong>
+                    <span>Focus</span>
+                    <strong>Backend APIs, IR / RAG, NLP &amp; Speech</strong>
                   </li>
                   <li>
-                    <span>Tooling</span>
-                    <strong>WSL, AWS, Git, Linux</strong>
+                    <span>Core stack</span>
+                    <strong>Python, FastAPI, PostgreSQL, AWS, Docker</strong>
                   </li>
                 </ul>
               </aside>
@@ -594,20 +595,27 @@ export default function App() {
                 <h2>About</h2>
               </div>
               <p>
-                I am a software engineering student focused on backend engineering and applied AI:
-                designing APIs, structuring data pipelines, and integrating machine learning into systems
-                that hold up in practice. My work centers on NLP, information retrieval, and intelligent
-                automation.
+                I&apos;m a final-year B.Sc. Software Engineering student at Chiang Mai University (GPA
+                3.99/4.00, expected graduation 2027), currently interning as a backend developer at
+                XENOptics where I build device-integration services with explicit state machines,
+                SQLite persistence, and concurrency control.
               </p>
               <p>
-                I am drawn to the part many projects skip: rigorously measuring whether a system actually
-                works, not just whether it runs. I aim to ship deliverables that are small in scope but
-                complete in execution, with clear tradeoffs and honest failure analysis.
+                Outside my internship, I focus on turning messy real-world problems into end-to-end
+                backend and AI systems &mdash; whether that&apos;s scaling Whisper + librosa
+                pronunciation scoring on an AWS EC2 GPU for my own Japanese study, indexing 500k
+                recipes behind search and Gemini RAG, or building sentence-level readability models
+                for Myanmar, my native language.
+              </p>
+              <p>
+                I care most about the part many projects skip: verifying that a system actually
+                behaves correctly under real inputs, measuring latency and accuracy honestly, and
+                documenting tradeoffs clearly.
               </p>
               <ul className="values">
                 <li>correctness &gt; cleverness</li>
-                <li>measurement and failure analysis</li>
-                <li>small but complete deliverables</li>
+                <li>measure behavior, not just uptime</li>
+                <li>focused, end-to-end deliverables</li>
               </ul>
             </div>
           </section>
@@ -666,6 +674,9 @@ export default function App() {
                     </p>
                     <h2>{currentProject.title}</h2>
                     <p>{currentProject.summary}</p>
+                    {currentProject.metric && (
+                      <p className="project-metric detail-metric mono">{currentProject.metric}</p>
+                    )}
                     <div className="tag-row detail-tags">
                       {currentProject.tags.map((tag) => (
                         <span className="tag" key={`${currentProject.title}-${tag}`}>
@@ -673,7 +684,7 @@ export default function App() {
                         </span>
                       ))}
                     </div>
-                    {(currentProject.demo || currentProject.repo) && (
+                    {(currentProject.demo || currentProject.repo || currentProject.frontendRepo) && (
                       <div className="cta-row">
                         {currentProject.demo && (
                           <a className="btn btn-primary" href={currentProject.demo} target="_blank" rel="noreferrer">
@@ -692,7 +703,20 @@ export default function App() {
                           >
                             <span className="link-with-icon">
                               <GitHubIcon />
-                              View Source
+                              {currentProject.frontendRepo ? 'Backend Source' : 'View Source'}
+                            </span>
+                          </a>
+                        )}
+                        {currentProject.frontendRepo && (
+                          <a
+                            className="btn"
+                            href={currentProject.frontendRepo}
+                            target="_blank"
+                            rel="noreferrer"
+                          >
+                            <span className="link-with-icon">
+                              <GitHubIcon />
+                              Frontend Source
                             </span>
                           </a>
                         )}

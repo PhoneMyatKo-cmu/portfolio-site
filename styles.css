@@ -663,6 +663,24 @@ h1 {
   overflow: hidden;
 }
 
+.project-metric {
+  margin: 0.35rem 0 0.45rem;
+  padding: 0.36rem 0.6rem;
+  font-size: 0.74rem;
+  line-height: 1.4;
+  color: var(--accent);
+  background: var(--panel-soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--border));
+  border-left: 2px solid var(--accent);
+  border-radius: 0.4rem;
+}
+
+.detail-metric {
+  display: inline-block;
+  margin-top: 0.65rem;
+  font-size: 0.8rem;
+}
+
 .tag-row {
   display: flex;
   flex-wrap: wrap;
@@ -906,7 +924,7 @@ h1 {
   color: var(--muted);
 }
 
-.card + .card {
+.narrow > .card + .card {
   margin-top: 1.2rem;
 }
 
