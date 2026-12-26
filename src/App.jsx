@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
-import { contact, filters, projects } from './data';
+import { contact, experiences, filters, projects } from './data';
 
 const NAV_ITEMS = [
   { id: 'hero', label: 'Home' },
+  { id: 'experience', label: 'Experience' },
   { id: 'projects', label: 'Projects' },
   { id: 'skills', label: 'Skills' },
   { id: 'about', label: 'About' },
@@ -59,6 +60,52 @@ function GitHubIcon() {
 }
 
 const CARD_TAG_LIMIT = 4;
+
+function ExperienceCard({ experience }) {
+  return (
+    <li className="experience-item">
+      <span
+        className={`experience-dot ${experience.current ? 'current' : ''}`}
+        aria-hidden="true"
+      ></span>
+      <article className="card experience-card">
+        <div className="experience-meta">
+          <p className="experience-period mono">{experience.period}</p>
+          <p className="experience-location">{experience.location}</p>
+        </div>
+        <div className="experience-content">
+          <div className="experience-header">
+            <div>
+              <h3 className="experience-role">{experience.role}</h3>
+              <p className="experience-company">{experience.company}</p>
+            </div>
+            {experience.current && (
+              <span className="project-badge experience-status mono">
+                <span className="status-dot" aria-hidden="true"></span>
+                Current
+              </span>
+            )}
+          </div>
+          {experience.summary && <p className="experience-summary">{experience.summary}</p>}
+          <ul className="impact-list experience-highlights">
+            {experience.highlights.map((item, idx) => (
+              <li key={`${experience.company}-highlight-${idx}`}>{item}</li>
+            ))}
+          </ul>
+          {experience.tags?.length > 0 && (
+            <div className="tag-row">
+              {experience.tags.map((tag) => (
+                <span className="tag" key={`${experience.company}-${tag}`}>
+                  {tag}
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
+      </article>
+    </li>
+  );
+}
 
 function ProjectCard({ project, onViewDetails }) {
   const shownTags = project.tags.slice(0, CARD_TAG_LIMIT);
@@ -417,12 +464,16 @@ export default function App() {
                 </div>
                 <ul className="terminal-body">
                   <li>
+                    <span>Current role</span>
+                    <strong>Backend Developer Intern @ XENOptics</strong>
+                  </li>
+                  <li>
                     <span>Location</span>
                     <strong>Chiang Mai, Thailand</strong>
                   </li>
                   <li>
                     <span>Current focus</span>
-                    <strong>NLP, RAG, Information Retrieval, Agentic AI</strong>
+                    <strong>Backend Systems, NLP, RAG, Information Retrieval</strong>
                   </li>
                   <li>
                     <span>Tooling</span>
@@ -433,10 +484,30 @@ export default function App() {
             </div>
           </section>
 
+          <section id="experience" className="section section-observe" aria-labelledby="experience-heading">
+            <div className="container">
+              <div className="section-heading">
+                <p className="eyebrow mono">01 · Experience</p>
+                <h2 id="experience-heading">Experience</h2>
+                <p>
+                  Production backend work: device integration, state machines, persistence, and concurrency control.
+                </p>
+              </div>
+              <ol className="experience-list">
+                {experiences.map((experience) => (
+                  <ExperienceCard
+                    key={`${experience.company}-${experience.role}-${experience.period}`}
+                    experience={experience}
+                  />
+                ))}
+              </ol>
+            </div>
+          </section>
+
           <section id="projects" className="section section-observe">
             <div className="container">
               <div className="section-heading">
-                <p className="eyebrow mono">01 · Selected Work</p>
+                <p className="eyebrow mono">02 · Selected Work</p>
                 <h2>Featured Projects</h2>
                 <p>
                   Projects chosen to show end-to-end engineering: problem framing, implementation, and honest
@@ -467,7 +538,7 @@ export default function App() {
           <section id="skills" className="section section-observe">
             <div className="container">
               <div className="section-heading">
-                <p className="eyebrow mono">02 · Focus Areas</p>
+                <p className="eyebrow mono">03 · Focus Areas</p>
                 <h2>Skills</h2>
               </div>
               <div className="skills-grid">
@@ -519,7 +590,7 @@ export default function App() {
           <section id="about" className="section section-observe">
             <div className="container narrow">
               <div className="section-heading">
-                <p className="eyebrow mono">03 · Profile</p>
+                <p className="eyebrow mono">04 · Profile</p>
                 <h2>About</h2>
               </div>
               <p>
@@ -544,9 +615,9 @@ export default function App() {
           <section id="contact" className="section section-observe">
             <div className="container narrow">
               <div className="section-heading">
-                <p className="eyebrow mono">04 · Get In Touch</p>
+                <p className="eyebrow mono">05 · Get In Touch</p>
                 <h2>Contact</h2>
-                <p>Open to internships and collaboration in backend engineering and applied AI.</p>
+                <p>Open to internships and entry-level roles from March 2027 in backend engineering and applied AI.</p>
               </div>
               <div className="contact-panel card">
                 <a className="btn btn-primary" href={`mailto:${contact.email}`}>

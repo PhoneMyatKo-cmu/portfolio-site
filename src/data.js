@@ -5,7 +5,14 @@ export const projects = [
     title: "Immersio: Japanese Learning via YouTube",
     category: "AI/ML",
     year: "2026",
-    tags: ["FastAPI", "SQLAlchemy 2.0", "PostgreSQL", "Pydantic v2", "yt-dlp", "NLP"],
+    tags: [
+      "FastAPI",
+      "SQLAlchemy 2.0",
+      "PostgreSQL",
+      "Pydantic v2",
+      "yt-dlp",
+      "NLP",
+    ],
     summary:
       "A Japanese-learning web app that turns YouTube videos into study material: fetching captions, splitting them into sentence-level units, and enabling in-context vocabulary lookup with readings, meanings, and JLPT-style difficulty.",
     impact: [
@@ -17,7 +24,7 @@ export const projects = [
     repo: "https://github.com/PhoneMyatKo-cmu/immersio-backend",
     // Set this to the deployed URL to surface a "Live Demo" button on the card and detail page.
     demo: null,
-    video: `${MEDIA}/immersio.mp4`,
+    video: `${MEDIA}/immersio_manual.mp4`,
     architecture: [
       "Layered FastAPI backend: routers handle HTTP, services hold business logic, and pure utilities stay side-effect-free.",
       "Caption pipeline reconstructs YouTube json3 captions into timestamped sentence units via yt-dlp.",
@@ -76,7 +83,13 @@ export const projects = [
     title: "Myanmar Readability Assessment",
     category: "AI/ML",
     year: "2026",
-    tags: ["Python", "NLP", "Machine Learning", "Text Classification", "Myanmar Language"],
+    tags: [
+      "Python",
+      "NLP",
+      "Machine Learning",
+      "Text Classification",
+      "Myanmar Language",
+    ],
     summary:
       "A web tool that grades the reading difficulty of Myanmar text sentence by sentence, using models trained on school textbooks mapped to Myanmar education levels.",
     impact: [
@@ -109,7 +122,15 @@ export const projects = [
     title: "Recipe Search & Recommendation Engine",
     category: "IR/Search",
     year: "2026",
-    tags: ["FastAPI", "PostgreSQL", "TF-IDF", "SymSpell", "RAG", "Matrix Factorization", "scikit-learn"],
+    tags: [
+      "FastAPI",
+      "PostgreSQL",
+      "TF-IDF",
+      "SymSpell",
+      "RAG",
+      "Matrix Factorization",
+      "scikit-learn",
+    ],
     summary:
       "A FastAPI backend for a food app that unifies spell-corrected recipe search, a RAG question-answering endpoint, and a hybrid recommender.",
     impact: [
@@ -145,7 +166,14 @@ export const projects = [
     title: "Bookshop Web Application",
     category: "Web",
     year: "2024",
-    tags: ["Express.js", "Vanilla JS", "Bootstrap", "MySQL", "AWS", "GitHub Actions"],
+    tags: [
+      "Express.js",
+      "Vanilla JS",
+      "Bootstrap",
+      "MySQL",
+      "AWS",
+      "GitHub Actions",
+    ],
     summary:
       "A full-stack bookstore application with cloud deployment and CI/CD automation.",
     impact: [
@@ -163,7 +191,8 @@ export const projects = [
     caseStudy: {
       problem:
         "Shipping a complete storefront requires backend, frontend, and deployment to work together.",
-      constraints: "A student-project timeline plus infrastructure setup from scratch.",
+      constraints:
+        "A student-project timeline plus infrastructure setup from scratch.",
       approach:
         "A simple service architecture with a relational schema and a CI/CD deployment pipeline.",
       worked: "A reliable deployment flow that supported quick iteration.",
@@ -175,7 +204,12 @@ export const projects = [
     title: "Anti-Fake News System",
     category: "Web",
     year: "2025",
-    tags: ["Vue.js", "Voting System", "Content Moderation", "Data-Driven Design"],
+    tags: [
+      "Vue.js",
+      "Voting System",
+      "Content Moderation",
+      "Data-Driven Design",
+    ],
     summary:
       "A social platform where users publish news and community voting helps flag authenticity.",
     impact: [
@@ -255,6 +289,33 @@ export const projects = [
     caseStudy: {
       note: "The game architecture centers on a predictable update order and clear, explicit state transitions between stages.",
     },
+  },
+];
+
+export const experiences = [
+  {
+    role: "Backend Developer Intern",
+    company: "XENOptics Limited",
+    location: "Chiang Mai, Thailand",
+    period: "Nov 2026 – Mar 2027",
+    current: true,
+    summary:
+      "Building a backend device-integration service for the XSOS optical switching platform, automating EXFO OTDR fiber testing with state tracking, concurrency control, and MQTT integration.",
+    highlights: [
+      "Built a FastAPI wrapper service around an EXFO OTDR's REST API, working from its Swagger/OpenAPI specification, to automate fiber testing for the XSOS device.",
+      "Persisted measurement results in SQLite so test data is stored and retrievable across runs instead of being lost after execution.",
+      "Implemented a state machine to track test lifecycle (idle → running → completed/failed) and added a locking mechanism around device operations to enforce the OTDR's one-test-at-a-time constraint and prevent conflicting requests.",
+      "Integrating the service into the existing element management system (Python, MQTT) as part of the XSOS platform.",
+    ],
+    tags: [
+      "Python",
+      "FastAPI",
+      "OpenAPI / Swagger",
+      "SQLite",
+      "MQTT",
+      "State Machines",
+      "Concurrency Control",
+    ],
   },
 ];
 
