@@ -1,6 +1,6 @@
 import { Analytics } from '@vercel/analytics/react';
 import { useEffect, useMemo, useState } from 'react';
-import { contact, experiences, filters, projects } from './data';
+import { contact, experiences, filters, projects, skills } from './data';
 
 const NAV_ITEMS = [
   { id: 'hero', label: 'Home' },
@@ -204,6 +204,17 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
   const [theme, setTheme] = useState(() => localStorage.getItem('theme') || 'dark');
+  const [emailCopied, setEmailCopied] = useState(false);
+
+  async function handleCopyEmail() {
+    try {
+      await navigator.clipboard.writeText(contact.email);
+      setEmailCopied(true);
+      setTimeout(() => setEmailCopied(false), 2000);
+    } catch {
+      window.location.href = `mailto:${contact.email}`;
+    }
+  }
 
   const isHomePage = route.name === 'home';
   const isProjectDetailPage = route.name === 'project-detail';
@@ -516,19 +527,21 @@ export default function App() {
                   failure analysis.
                 </p>
               </div>
-              <div className="filter-row" role="toolbar" aria-label="Project filters">
-                {filters.map((name) => (
-                  <button
-                    key={name}
-                    type="button"
-                    className={`chip ${name === activeFilter ? 'active' : ''}`}
-                    aria-pressed={name === activeFilter}
-                    onClick={() => setActiveFilter(name)}
-                  >
-                    {name}
-                  </button>
-                ))}
-              </div>
+              {projectsWithLinks.length > 3 && (
+                <div className="filter-row" role="toolbar" aria-label="Project filters">
+                  {filters.map((name) => (
+                    <button
+                      key={name}
+                      type="button"
+                      className={`chip ${name === activeFilter ? 'active' : ''}`}
+                      aria-pressed={name === activeFilter}
+                      onClick={() => setActiveFilter(name)}
+                    >
+                      {name}
+                    </button>
+                  ))}
+                </div>
+              )}
               <div className="project-grid" aria-live="polite">
                 {filteredFeatured.map((project) => (
                   <ProjectCard key={project.title} project={project} onViewDetails={navigateToProject} />
@@ -544,47 +557,16 @@ export default function App() {
                 <h2>Skills</h2>
               </div>
               <div className="skills-grid">
-                <article className="card">
-                  <h3>Programming Languages</h3>
-                  <ul className="proof-list">
-                    <li>Python</li>
-                    <li>JavaScript</li>
-                    <li>Java</li>
-                    <li>SQL</li>
-                  </ul>
-                </article>
-                <article className="card">
-                  <h3>Frameworks</h3>
-                  <ul className="proof-list">
-                    <li>Spring Boot</li>
-                    <li>Django</li>
-                    <li>Vue.js</li>
-                    <li>Express.js</li>
-                    <li>React</li>
-                    <li>FastAPI</li>
-                  </ul>
-                </article>
-                <article className="card">
-                  <h3>Focus Areas</h3>
-                  <ul className="proof-list">
-                    <li>Backend Engineering</li>
-                    <li>REST API Design</li>
-                    <li>Information Retrieval</li>
-                    <li>Machine Learning &amp; NLP</li>
-                    <li>Intelligent Automation</li>
-                  </ul>
-                </article>
-                <article className="card">
-                  <h3>Tools &amp; Platforms</h3>
-                  <ul className="proof-list">
-                    <li>Git</li>
-                    <li>Docker</li>
-                    <li>Ubuntu / Linux</li>
-                    <li>AWS</li>
-                    <li>Firebase</li>
-                    <li>MongoDB</li>
-                  </ul>
-                </article>
+                {skills.map((group) => (
+                  <article className="card" key={group.title}>
+                    <h3>{group.title}</h3>
+                    <ul className="proof-list">
+                      {group.items.map((item) => (
+                        <li key={`${group.title}-${item}`}>{item}</li>
+                      ))}
+                    </ul>
+                  </article>
+                ))}
               </div>
             </div>
           </section>
@@ -629,15 +611,34 @@ export default function App() {
                 <p>Open to internships and entry-level roles from March 2027 in backend engineering and applied AI.</p>
               </div>
               <div className="contact-panel card">
-                <a className="btn btn-primary" href={`mailto:${contact.email}`}>
-                  <span className="link-with-icon">
-                    <svg className="link-icon" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm17 3.2-7.47 5.98a.85.85 0 0 1-1.06 0L4 8.2V17h16V8.2Zm-1.6-1.5H5.6L12 11.8l6.4-5.1Z" />
-                    </svg>
-                    Email
-                  </span>
-                </a>
+                <div className="contact-primary">
+                  <p className="contact-email mono">{contact.email}</p>
+                  <div className="contact-actions">
+                    <a className="btn btn-primary" href={`mailto:${contact.email}`}>
+                      <span className="link-with-icon">
+                        <svg className="link-icon" viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm17 3.2-7.47 5.98a.85.85 0 0 1-1.06 0L4 8.2V17h16V8.2Zm-1.6-1.5H5.6L12 11.8l6.4-5.1Z" />
+                        </svg>
+                        Email
+                      </span>
+                    </a>
+                    <button
+                      type="button"
+                      className="btn"
+                      onClick={handleCopyEmail}
+                      aria-live="polite"
+                    >
+                      {emailCopied ? 'Copied!' : 'Copy Email'}
+                    </button>
+                  </div>
+                </div>
                 <div className="contact-links">
+                  <a href="/resume.pdf" target="_blank" rel="noreferrer">
+                    <span className="link-with-icon">
+                      <ExternalIcon />
+                      Resume (PDF)
+                    </span>
+                  </a>
                   <a href={contact.github} target="_blank" rel="noreferrer">
                     <span className="link-with-icon">
                       <GitHubIcon />

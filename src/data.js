@@ -18,7 +18,7 @@ export const projects = [
       "MeCab",
     ],
     summary:
-      "An AI-powered Japanese learning platform turning YouTube videos into sentence-level study material with MeCab NLP, Whisper CER & librosa pitch-accent scoring, vocabulary-level recommendations, and Gemini explanations.",
+      "AI-powered Japanese learning platform turning YouTube videos into sentence-level study with MeCab NLP, Whisper/librosa scoring, and Gemini.",
     impact: [
       "Built sentence-by-sentence pronunciation scoring combining Whisper medium (Character Error Rate against reference YouTube transcripts) with sentence-level pitch-accent comparison using librosa.",
       "Deployed Whisper medium on an AWS EC2 GPU instance, cutting inference latency from ~15 s locally to under 1 s per 20 s audio clip (~15× speedup) for interactive speaking feedback.",
@@ -66,7 +66,7 @@ export const projects = [
       "SymSpell",
     ],
     summary:
-      "An end-to-end information retrieval and recommendation backend over 500k recipes, unifying spell-corrected TF-IDF search, Gemini-powered RAG Q&A, and a hybrid recommender.",
+      "IR and recommendation backend over 500k recipes unifying spell-corrected TF-IDF search, Gemini RAG Q&A, and hybrid recommendations.",
     impact: [
       "Indexed a 500k-recipe dataset with spell-corrected TF-IDF search (SymSpell + Porter stemming) to recover relevant matches from typo-filled free-text queries.",
       "Built a Gemini-powered RAG endpoint that retrieves relevant recipes from the catalog and generates grounded natural-language answers.",
@@ -109,7 +109,7 @@ export const projects = [
       "Text Classification",
     ],
     summary:
-      "An ML web tool that grades the reading difficulty of Myanmar text sentence by sentence, trained on labeled school textbooks mapped to Myanmar education levels.",
+      "ML web tool that grades Myanmar text readability sentence by sentence, trained on school textbooks mapped to Myanmar education levels.",
     impact: [
       "Framed readability as grade-level classification using the Myanmar education system (primary, lower secondary, upper secondary) in the absence of an official difficulty standard.",
       "Trained and evaluated scikit-learn models on a labeled corpus of school textbooks, achieving 75.6% accuracy on a low-resource language with limited existing NLP tooling.",
@@ -172,6 +172,7 @@ export const projects = [
   },
   {
     title: "Bookshop Web Application",
+    hidden: true,
     category: "Web",
     year: "2024",
     tags: [
@@ -210,6 +211,7 @@ export const projects = [
   },
   {
     title: "Anti-Fake News System",
+    hidden: true,
     category: "Web",
     year: "2025",
     tags: [
@@ -242,6 +244,7 @@ export const projects = [
   },
   {
     title: "Image Edge Detection and Cropping Tool",
+    hidden: true,
     category: "Desktop",
     year: "2023",
     tags: ["Java", "JavaFX", "Image Processing", "Concurrency"],
@@ -328,7 +331,46 @@ export const experiences = [
   },
 ];
 
-export const filters = ["All", "AI/ML", "IR/Search", "Web", "Desktop"];
+export const skills = [
+  {
+    title: "Languages",
+    items: ["Python", "SQL", "JavaScript", "Java"],
+  },
+  {
+    title: "Frameworks & ML",
+    items: [
+      "FastAPI",
+      "React",
+      "Express.js",
+      "scikit-learn",
+      "Whisper / librosa",
+      "MeCab",
+    ],
+  },
+  {
+    title: "Databases & Infra",
+    items: [
+      "PostgreSQL",
+      "SQLite",
+      "MySQL",
+      "AWS (EC2)",
+      "Docker / Linux",
+      "GitHub Actions (CI/CD)",
+    ],
+  },
+  {
+    title: "Systems & AI Focus",
+    items: [
+      "REST API & OpenAPI",
+      "Concurrency & State Machines",
+      "Information Retrieval & RAG",
+      "MQTT / Device Integration",
+      "NLP & Speech",
+    ],
+  },
+];
+
+export const filters = ["All", "AI/ML", "IR/Search"];
 
 export const contact = {
   email: "hponemyut@gmail.com",

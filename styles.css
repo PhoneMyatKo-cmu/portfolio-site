@@ -76,6 +76,15 @@ body {
   padding: 5.6rem 0;
 }
 
+.section + .section {
+  border-top: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+}
+
+#projects,
+#about {
+  background: var(--bg-2);
+}
+
 /* ---------- Header / Nav ---------- */
 .site-header {
   position: sticky;
@@ -254,6 +263,10 @@ h1 {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+h2 {
+  font-size: clamp(1.65rem, 2.8vw, 2.15rem);
 }
 
 .subtitle {
@@ -658,21 +671,21 @@ h1 {
   margin-bottom: 0.5rem;
   font-size: 0.94rem;
   display: -webkit-box;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 4;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
 
 .project-metric {
   margin: 0.35rem 0 0.45rem;
-  padding: 0.36rem 0.6rem;
+  padding: 0.4rem 0.65rem;
   font-size: 0.74rem;
-  line-height: 1.4;
+  line-height: 1.45;
   color: var(--accent);
-  background: var(--panel-soft);
-  border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--border));
+  background: color-mix(in srgb, var(--panel-soft) 75%, transparent);
+  border: none;
   border-left: 2px solid var(--accent);
-  border-radius: 0.4rem;
+  border-radius: 0 0.35rem 0.35rem 0;
 }
 
 .detail-metric {
@@ -831,7 +844,26 @@ h1 {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 1rem;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.contact-primary {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.contact-email {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+.contact-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
   flex-wrap: wrap;
 }
 
